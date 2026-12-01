@@ -1,4 +1,4 @@
-# <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
@@ -771,9 +771,9 @@
         }
 
         /* ==========================================================================
-           12. RESPONSIVIDAD MÓVIL
+           12. RESPONSIVIDAD MÓVIL (SOLO EN PANTALLA, NO AL IMPRIMIR)
            ========================================================================== */
-        @media (max-width: 760px) {
+        @media screen and (max-width: 760px) {
             .container { padding: 18px 14px; }
             .grid-2, .grid-3, .grid-4, .service-cards, .payment-conditions-grid {
                 grid-template-columns: 1fr;
@@ -797,12 +797,35 @@
         }
 
         /* ==========================================================================
-           13. MODO IMPRESIÓN PDF EJECUTIVO (1 HOJA CARTA LIMPIA)
+           13. MODO IMPRESIÓN PDF EJECUTIVO (1 HOJA CARTA GARANTIZADA EN MÓVIL Y PC)
            ========================================================================== */
         @media print {
-            @page { size: letter; margin: 7mm 10mm; }
-            body { background-color: #ffffff; padding: 0; margin: 0; }
-            .container { box-shadow: none; padding: 0; border-top: none; }
+            @page {
+                size: letter portrait;
+                margin: 6mm 8mm;
+            }
+
+            body {
+                background-color: #ffffff !important;
+                padding: 0 !important;
+                margin: 0 !important;
+                line-height: 1.25 !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+
+            .main-wrapper {
+                max-width: 100% !important;
+                width: 100% !important;
+                margin: 0 !important;
+            }
+
+            .container {
+                box-shadow: none !important;
+                padding: 0 !important;
+                border-top: none !important;
+                border-radius: 0 !important;
+            }
 
             .actions-bar, .btn-add-item, .btn-delete-item, .no-print,
             .config-inmuebles-section, .toast-container, .modal-overlay {
@@ -812,82 +835,134 @@
             .screen-only-num { display: none !important; }
             .print-only-num { display: inline !important; }
 
+            /* Encabezado compacto en fila */
             .header {
-                padding: 10px 14px;
-                margin-bottom: 8px;
+                flex-direction: row !important;
+                flex-wrap: nowrap !important;
+                justify-content: space-between !important;
+                align-items: center !important;
+                padding: 8px 12px !important;
+                margin-bottom: 6px !important;
                 background: #1F4E78 !important;
-                -webkit-print-color-adjust: exact;
-                print-color-adjust: exact;
+                border-radius: 5px !important;
             }
-            .brand-icon { width: 34px; height: 34px; font-size: 17px; }
-            .header-left h1 { font-size: 15px; }
-            .header-left p { font-size: 9px; }
-            .folio-badge { font-size: 12px; }
+            .brand-box { gap: 10px !important; }
+            .brand-icon { width: 32px !important; height: 32px !important; font-size: 16px !important; }
+            .header-left h1 { font-size: 14px !important; }
+            .header-left p { font-size: 8.5px !important; margin-top: 1px !important; }
+            .header-right {
+                width: auto !important;
+                text-align: right !important;
+                padding: 5px 10px !important;
+            }
+            .header-right span.label-folio { font-size: 8px !important; }
+            .folio-badge { font-size: 11.5px !important; }
 
+            /* Títulos de sección compactos */
             .section-title {
-                margin-top: 8px;
-                margin-bottom: 5px;
-                padding: 4px 8px;
-                font-size: 9.5px;
+                margin-top: 7px !important;
+                margin-bottom: 4px !important;
+                padding: 4px 8px !important;
+                font-size: 9px !important;
                 background-color: #1F4E78 !important;
-                -webkit-print-color-adjust: exact;
-                print-color-adjust: exact;
+                border-radius: 3px !important;
             }
 
-            .grid-2, .grid-3, .grid-4 { gap: 6px; }
-            .form-group { margin-bottom: 3px; }
-            label.field-label { font-size: 8.5px; color: #000; }
+            /* Forzar grillas horizontales (evita apilamiento en móvil) */
+            .grid-2 { grid-template-columns: repeat(2, 1fr) !important; gap: 6px !important; }
+            .grid-3 { grid-template-columns: repeat(3, 1fr) !important; gap: 6px !important; }
+            .grid-4 { grid-template-columns: repeat(4, 1fr) !important; gap: 5px !important; }
+
+            .form-group { margin-bottom: 3px !important; }
+            label.field-label { font-size: 8px !important; color: #000 !important; margin-bottom: 1px !important; }
 
             input[type="text"], input[type="number"], input[type="date"], input[type="tel"], select {
-                padding: 2px 0;
-                font-size: 9.5px;
+                padding: 1px 0 !important;
+                font-size: 9px !important;
                 background-color: transparent !important;
                 border: none !important;
-                border-bottom: 1px solid #666 !important;
-                border-radius: 0;
+                border-bottom: 1px solid #888 !important;
+                border-radius: 0 !important;
                 color: #000 !important;
-                appearance: none;
-                -webkit-appearance: none;
+                appearance: none !important;
+                -webkit-appearance: none !important;
             }
 
-            .service-cards { grid-template-columns: repeat(4, 1fr); gap: 6px; }
-            .card-label { border: 1px solid #888; }
-            .card-content { padding: 4px; }
-            .card-content h4 { font-size: 9px; }
-            .card-content p { font-size: 7.5px; margin-bottom: 2px; }
-            .card-content .price { font-size: 8.5px; }
-            .badge, .factor-pill { display: none; }
+            /* Tarjetas de servicio en 4 columnas compactas */
+            .service-cards {
+                grid-template-columns: repeat(4, 1fr) !important;
+                gap: 5px !important;
+                margin-top: 3px !important;
+            }
+            .card-label { border: 1px solid #999 !important; border-radius: 4px !important; }
+            .card-content { padding: 4px 5px !important; }
+            .card-content h4 { font-size: 8.5px !important; margin-bottom: 2px !important; }
+            .card-content p { font-size: 7px !important; margin-bottom: 2px !important; line-height: 1.15 !important; }
+            .card-content .price { font-size: 8px !important; }
+            .badge, .factor-pill { display: none !important; }
 
-            .juicio-panel { padding: 6px 8px; margin-top: 6px; }
-            .juicio-panel-title { font-size: 8.5px; margin-bottom: 4px; }
+            .juicio-panel { padding: 5px 8px !important; margin-top: 5px !important; }
+            .juicio-panel-title { font-size: 8px !important; margin-bottom: 3px !important; }
 
-            .summary-table { font-size: 9px; margin-top: 4px; }
-            .summary-table th, .summary-table td { padding: 4px 6px; border-color: #666; }
+            /* Tabla de desglose compacta */
+            .summary-table { font-size: 8.5px !important; margin-top: 3px !important; }
+            .summary-table th, .summary-table td { padding: 3.5px 6px !important; border-color: #999 !important; }
+            .font-included { font-size: 8px !important; }
+            .pill-min { font-size: 7.5px !important; padding: 0 4px !important; }
 
+            /* Requisitos en 3 columnas */
             .requirements-grid {
-                grid-template-columns: repeat(3, 1fr);
-                padding: 5px 8px;
-                font-size: 8.5px;
-                gap: 4px;
+                grid-template-columns: repeat(3, 1fr) !important;
+                padding: 4px 8px !important;
+                font-size: 8px !important;
+                gap: 3px 6px !important;
             }
+            .check-box-icon { width: 9px !important; height: 9px !important; }
 
+            /* Caja de totales en 2 columnas */
             .total-container {
-                margin-top: 8px;
-                padding: 8px 12px;
+                flex-direction: row !important;
+                flex-wrap: nowrap !important;
+                align-items: center !important;
+                margin-top: 6px !important;
+                padding: 6px 10px !important;
+                gap: 10px !important;
                 background-color: #e6f4ea !important;
-                -webkit-print-color-adjust: exact;
-                print-color-adjust: exact;
+                page-break-inside: avoid !important;
             }
-            .delivery-box { font-size: 9.5px; }
-            .anticipo-highlight { margin-top: 4px; padding: 4px 8px; font-size: 9px; }
-            .anticipo-highlight strong { font-size: 10px; }
-            .total-amount { font-size: 14px; }
-            .subtotal-line, .iva-note, .regular-price, .discount-applied, .extra-applied { font-size: 8.5px; }
+            .delivery-box { flex: 1.15 !important; font-size: 8.5px !important; line-height: 1.25 !important; }
+            #entrega-display { font-size: 9.5px !important; }
+            .anticipo-highlight { margin-top: 4px !important; padding: 3px 6px !important; font-size: 8px !important; }
+            .anticipo-highlight strong { font-size: 9px !important; }
 
-            .payment-conditions-grid { grid-template-columns: 1.25fr 1fr; margin-top: 8px; gap: 8px; }
-            .conditions, .bank-box { padding: 6px; font-size: 8px; line-height: 1.25; }
-            .clabe-box { font-size: 8px; padding: 3px 5px; }
-            .footer-info { margin-top: 10px; padding-top: 6px; font-size: 8.5px; }
+            .total-right {
+                flex: 0.85 !important;
+                text-align: right !important;
+                border-top: none !important;
+                padding-top: 0 !important;
+            }
+            .total-amount { font-size: 13.5px !important; margin-top: 1px !important; }
+            .subtotal-line, .iva-note, .regular-price, .discount-applied, .extra-applied { font-size: 8px !important; }
+
+            /* Condiciones y datos bancarios en 2 columnas */
+            .payment-conditions-grid {
+                grid-template-columns: 1.25fr 1fr !important;
+                margin-top: 6px !important;
+                gap: 6px !important;
+                page-break-inside: avoid !important;
+            }
+            .conditions, .bank-box { padding: 5px 7px !important; font-size: 7.5px !important; line-height: 1.25 !important; }
+            .clabe-box { font-size: 7.5px !important; padding: 3px 5px !important; margin-top: 3px !important; }
+            .normativa-seal { font-size: 7.5px !important; margin-top: 4px !important; padding-top: 4px !important; }
+
+            /* Pie de página compacto */
+            .footer-info {
+                margin-top: 6px !important;
+                padding-top: 5px !important;
+                font-size: 7.5px !important;
+                line-height: 1.3 !important;
+                page-break-inside: avoid !important;
+            }
         }
     </style>
 </head>
@@ -967,7 +1042,7 @@
         </div>
 
         <!-- Modalidad de Dictamen (Factor Multiplicador + Piso Operativo) -->
-        <div style="margin-top: 12px;" class="form-group">
+        <div style="margin-top: 8px;" class="form-group">
             <label class="field-label">Modalidad de Dictamen Solicitado</label>
             <div class="service-cards">
                 <label class="card-label">
@@ -1195,7 +1270,7 @@
     </div>
 </div>
 
-<!-- Contenedor de Notificaciones Toast (Reemplaza alert()) -->
+<!-- Contenedor de Notificaciones Toast -->
 <div id="toast-container" class="toast-container no-print"></div>
 
 <!-- Modal de Historial Local -->
@@ -1210,10 +1285,7 @@
 </div>
 
 <script>
-    /* ==========================================================================
-       CONFIGURACIÓN GLOBAL Y ESTADO
-       ========================================================================== */
-    var GOOGLE_WEB_APP_URL = "TU_URL_DE_APPS_SCRIPT_AQUI"; // Coloca aquí tu URL de Google Apps Script
+    var GOOGLE_WEB_APP_URL = "TU_URL_DE_APPS_SCRIPT_AQUI";
     var STORAGE_HISTORY_KEY = "valuamex_cotizaciones_v2";
     var STORAGE_FOLIO_KEY = "valuamex_folio_seq_v2";
 
@@ -1228,9 +1300,6 @@
         numItems: 1
     };
 
-    /* ==========================================================================
-       UTILIDADES: MONEDA, NOTIFICACIONES TOAST Y FOLIO CONSECUTIVO
-       ========================================================================== */
     function formatearMoneda(monto) {
         var num = parseFloat(monto) || 0;
         return "$" + num.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
@@ -1261,9 +1330,6 @@
         return { yyyy: yyyy, mm: mm, dd: dd, iso: yyyy + "-" + mm + "-" + dd, compact: yyyy + mm + dd };
     }
 
-    /**
-     * Genera un folio consecutivo diario persistido en localStorage (ej. VAL-20261129-001)
-     */
     function generarFolioConsecutivo() {
         var f = obtenerFechaHoyStr();
         var seq = 1;
@@ -1325,9 +1391,6 @@
         document.getElementById('clabe-container').style.display = mostrar ? 'block' : 'none';
     }
 
-    /* ==========================================================================
-       GESTIÓN DE BLOQUES DINÁMICOS DE INMUEBLE
-       ========================================================================== */
     function crearPlantillaBloque(index) {
         var checkboxMismaUbicacion = index > 1
             ? '<label class="same-loc-label">' +
@@ -1345,7 +1408,6 @@
                 '</div>' +
             '</div>' +
 
-            /* Fila 1: Identificación, Tipo, Unidades, Valor Estimado */
             '<div class="grid-4">' +
                 '<div class="form-group">' +
                     '<label class="field-label">Alias / Referencia del Inmueble</label>' +
@@ -1384,7 +1446,6 @@
                 '</div>' +
             '</div>' +
 
-            /* Fila 2: Superficies, Planos y Ubicación */
             '<div class="grid-4">' +
                 '<div class="form-group">' +
                     '<label class="field-label">Superficie de Terreno</label>' +
@@ -1432,7 +1493,6 @@
                 '</div>' +
             '</div>' +
 
-            /* Fila 3: Clase y Vocación */
             '<div class="grid-2">' +
                 '<div class="form-group" style="margin-bottom:0;">' +
                     '<label class="field-label">Clase / Calidad de Edificación</label>' +
@@ -1456,10 +1516,6 @@
         '</div>';
     }
 
-    /**
-     * Compatible con Safari/iOS: en lugar de usar display:none en <option>,
-     * reconstruye las opciones válidas del selector de construcción.
-     */
     function ajustarTerrenoConstruccion(selectInmueble) {
         var block = selectInmueble.closest('.avaluo-block');
         var selectConst = block.querySelector('.val-construccion');
@@ -1545,7 +1601,6 @@
             var deleteBtn = block.querySelector('.btn-delete-item');
             deleteBtn.setAttribute('onclick', 'eliminarAvaluoBlock(' + bloqueCounter + ')');
 
-            // Si ahora es el #1, asegurar que no tenga bloqueo de "misma ubicación"
             if (bloqueCounter === 1) {
                 var sameLabel = block.querySelector('.same-loc-label');
                 if (sameLabel) sameLabel.remove();
@@ -1563,9 +1618,6 @@
         }
     }
 
-    /* ==========================================================================
-       REQUISITOS DINÁMICOS SEGÚN TIPO DE INMUEBLE
-       ========================================================================== */
     function actualizarRequisitosDinamicos(categoriasSet, modalidad) {
         var reqs = [
             "Copia de Escritura o Título",
@@ -1575,18 +1627,10 @@
             "Croquis o Planos (Si existen)"
         ];
 
-        if (categoriasSet.has('condo')) {
-            reqs.push("Régimen en Condominio / Indiviso");
-        }
-        if (categoriasSet.has('terreno')) {
-            reqs.push("Alineamiento y Número Oficial / Deslinde");
-        }
-        if (categoriasSet.has('comercial') || categoriasSet.has('industrial')) {
-            reqs.push("Uso de Suelo / Contratos de Renta (si aplica)");
-        }
-        if (modalidad === 'fiscal') {
-            reqs.push("Constancia de Situación Fiscal (CSF)");
-        }
+        if (categoriasSet.has('condo')) reqs.push("Régimen en Condominio / Indiviso");
+        if (categoriasSet.has('terreno')) reqs.push("Alineamiento y Número Oficial / Deslinde");
+        if (categoriasSet.has('comercial') || categoriasSet.has('industrial')) reqs.push("Uso de Suelo / Contratos de Renta (si aplica)");
+        if (modalidad === 'fiscal') reqs.push("Constancia de Situación Fiscal (CSF)");
 
         var grid = document.getElementById('requisitos-grid');
         var html = "";
@@ -1596,15 +1640,12 @@
         grid.innerHTML = html;
     }
 
-    /* ==========================================================================
-       MOTOR DE CÁLCULO PRINCIPAL (MULTIPLICADOR + PISO OPERATIVO + AL MILLAR)
-       ========================================================================== */
     function calcularCostoLevantamiento(tierConstruccion, tienePlanos) {
-        if (tienePlanos === 'si' || tierConstruccion <= 2) return 0; // Incluido gratis hasta 250 m²
-        if (tierConstruccion === 3) return 650;  // 251 a 500 m²
-        if (tierConstruccion === 4) return 1300; // 501 a 1,000 m²
-        if (tierConstruccion === 5) return 2400; // 1,001 a 5,000 m²
-        return 3800; // Más de 5,000 m²
+        if (tienePlanos === 'si' || tierConstruccion <= 2) return 0;
+        if (tierConstruccion === 3) return 650;
+        if (tierConstruccion === 4) return 1300;
+        if (tierConstruccion === 5) return 2400;
+        return 3800;
     }
 
     function calcularTotal() {
@@ -1624,7 +1665,6 @@
 
         if (modalidad === "judicial") {
             seccionJuicio.style.display = 'block';
-
             var selAlcance = document.getElementById('alcance_juridico');
             costoComparecencia = parseFloat(selAlcance.value) || 0;
             textoComparecencia = selAlcance.options[selAlcance.selectedIndex].text.split('(')[0].trim();
@@ -1667,10 +1707,7 @@
             var tierConst = parseInt(selConst.options[selConst.selectedIndex].getAttribute('data-tier'), 10) || 0;
             var costoLevantamiento = calcularCostoLevantamiento(tierConst, selPlanos.value);
 
-            // Costo Técnico Base del Inmueble (antes de multiplicador de modalidad)
             var costoTecnicoBase = inm + viv + terr + constr + ubic + edif + zona + valEst;
-
-            // Aplicación del Factor Multiplicador + Levantamiento + Piso Mínimo Operativo
             var costoCalculado = Math.round((costoTecnicoBase * factorServicio) / 10) * 10 + costoLevantamiento;
             var aplicoPisoMinimo = false;
             var pisoAjustado = esMismaUbic ? Math.max(1200, pisoMinimo - 400) : pisoMinimo;
@@ -1695,7 +1732,7 @@
 
             filasHTML += '<tr>' +
                 '<td><strong>Inmueble #' + (i + 1) + ': ' + nombreServicio + ' -- ' + descTipo + tituloAlias + '</strong>' + pillMinHtml + '<br>' +
-                '<span style="font-size:11px; color:#555;">Ubicación: ' + descUbic + ' | Terreno: ' + descTerr + ' | Construcción: ' + descConst + notaExtraStr + '</span></td>' +
+                '<span style="font-size:10px; color:#555;">Ubicación: ' + descUbic + ' | Terreno: ' + descTerr + ' | Construcción: ' + descConst + notaExtraStr + '</span></td>' +
                 '<td class="text-right"><strong>' + formatearMoneda(costoCalculado) + '</strong></td>' +
             '</tr>';
         }
@@ -1718,7 +1755,6 @@
             }
         }
 
-        // Entregables incluidos según modalidad
         if (modalidad === "opinion") {
             filasHTML += '<tr class="row-included"><td>✓ Inspección ocular, levantamiento fotográfico y Homologación de Mercado</td><td class="text-right font-included">Incluido ($0.00)</td></tr>' +
                          '<tr class="row-included"><td>✓ Estimación de Rango de Valor Comercial para Venta o Renta</td><td class="text-right font-included">Incluido ($0.00)</td></tr>';
@@ -1737,7 +1773,6 @@
 
         document.getElementById('tabla-desglose-body').innerHTML = filasHTML;
 
-        // Cálculo de Urgencia, Descuento Real, Viáticos e IVA
         var factorUrgencia = parseFloat(document.getElementById('urgencia').value) || 0;
         var montoUrgencia = Math.round(subtotalOperativo * factorUrgencia);
         var baseConUrgencia = subtotalOperativo + montoUrgencia;
@@ -1754,7 +1789,6 @@
         var anticipo50 = totalFinalPagar * 0.5;
         var saldo50 = totalFinalPagar - anticipo50;
 
-        // Tiempo estimado de entrega dinámico
         var textoEntrega = "3 a 5 Días Hábiles";
         if (factorUrgencia > 0) {
             textoEntrega = "24 a 48 Horas Hábiles (Servicio Express)";
@@ -1765,7 +1799,6 @@
         }
         document.getElementById('entrega-display').innerText = "⏱️ Tiempo de Entrega Estimado: " + textoEntrega;
 
-        // Mostrar precio regular tachado SOLO si hay un descuento real aplicado
         var precioRegularEl = document.getElementById('precio-regular');
         if (factorDescuento > 0) {
             precioRegularEl.style.display = 'block';
@@ -1816,7 +1849,6 @@
         document.getElementById('anticipo-display').innerText = formatearMoneda(anticipo50) + " M.N.";
         document.getElementById('saldo-display').innerText = formatearMoneda(saldo50) + " M.N.";
 
-        // Guardar estado calculado para WhatsApp y CRM
         estadoCalculo = {
             totalFinal: totalFinalPagar,
             subtotalSinIva: subtotalFinalSinIva,
@@ -1834,9 +1866,6 @@
         return div.innerHTML;
     }
 
-    /* ==========================================================================
-       ENVÍO ENRIQUECIDO POR WHATSAPP
-       ========================================================================== */
     function enviarWhatsApp() {
         var cliente = document.getElementById('cliente').value.trim() || "Estimado Cliente";
         var asesor = document.getElementById('asesor').value;
@@ -1902,9 +1931,6 @@
         mostrarToast("Resumen abierto en WhatsApp y respaldado en historial local.", "success");
     }
 
-    /* ==========================================================================
-       GUARDADO EN CRM (CON FETCH REAL) Y PERSISTENCIA LOCAL (HISTORIAL)
-       ========================================================================== */
     function construirPayloadCotizacion() {
         var servicioRadio = document.querySelector('input[name="servicio"]:checked');
         var blocks = document.querySelectorAll('.avaluo-block');
@@ -1947,15 +1973,12 @@
         try {
             var payload = construirPayloadCotizacion();
             var lista = JSON.parse(localStorage.getItem(STORAGE_HISTORY_KEY) || "[]");
-            // Evitar duplicar el mismo folio
             lista = lista.filter(function(item) { return item.folio !== payload.folio; });
             lista.unshift(payload);
             if (lista.length > 20) lista = lista.slice(0, 20);
             localStorage.setItem(STORAGE_HISTORY_KEY, JSON.stringify(lista));
             actualizarContadorHistorial();
-        } catch (e) {
-            // Ignorar si el almacenamiento local está restringido
-        }
+        } catch (e) {}
     }
 
     function actualizarContadorHistorial() {
@@ -2045,7 +2068,6 @@
         btn.innerHTML = "⏳ Guardando...";
         btn.disabled = true;
 
-        // Modo local / demostración si aún no se configura la URL de Apps Script
         if (GOOGLE_WEB_APP_URL === "TU_URL_DE_APPS_SCRIPT_AQUI") {
             setTimeout(function() {
                 btn.innerHTML = "Guardado ✓";
@@ -2056,11 +2078,10 @@
             return;
         }
 
-        // Envío real mediante fetch() hacia Google Apps Script / Webhook CRM
         try {
-            var response = await fetch(GOOGLE_WEB_APP_URL, {
+            await fetch(GOOGLE_WEB_APP_URL, {
                 method: 'POST',
-                mode: 'no-cors', // Estándar para Google Apps Script Web Apps
+                mode: 'no-cors',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify(payload)
             });
@@ -2077,9 +2098,6 @@
         }
     }
 
-    /* ==========================================================================
-       ARRANQUE INICIAL SEGURO
-       ========================================================================== */
     if (document.readyState === 'loading') {
         document.addEventListener('DOMContentLoaded', inicializarCotizador);
     } else {
